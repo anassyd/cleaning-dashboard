@@ -1,0 +1,5 @@
+# Agent tooling (skills, scripts): exclude from GitHub language stats
+.claude/** linguist-vendored
+.agents/** linguist-vendored
+.codex/** linguist-vendored
+docs/** linguist-documentation
