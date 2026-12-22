@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.keystore
+*.jks
+
+# Build output
+dist/
+build/
+coverage/
+mobile/.expo/
+mobile/ios/
+mobile/android/
+mobile/web-build/
+mobile/dist/
+
+# Confidential challenge spec: keep on disk, never commit
+docs/Cleaning_Plan_Task.pdf
+
+# Claude Code local-only settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

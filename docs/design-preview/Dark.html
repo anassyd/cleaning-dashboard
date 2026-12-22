@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>C — Dark operations</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:#0C0E13}
+a{color:#E7E9EE;text-decoration:none}a:hover{color:#9AA1B0}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.t th{font-size:12px;font-weight:500;color:#9AA1B0;text-align:start;padding:10px 16px;border-bottom:1px solid #232834}
+.t td{font-size:14px;color:#E7E9EE;padding:13px 16px;border-bottom:1px solid #232834}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</head><body>
+<div style="min-height:960px;display:flex;flex-wrap:wrap;font-family:'Inter',sans-serif;color:#E7E9EE;background:#0C0E13">
+<nav aria-label="Main" style="flex:1 1 232px;max-width:232px;box-sizing:border-box;padding:22px 14px;background:#0C0E13;border-inline-end:1px solid #1E222C;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px"><div style="width:30px;height:30px;border-radius:9px;background:#E9F26A;color:#0C0E13;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">C</div><div style="font-weight:600;font-size:15px;font-family:'Inter',sans-serif;">Cleaning Plan</div></div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:600;background:#1A1E27;color:#E7E9EE">Dashboard</a>
+<a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:500;color:#9AA1B0">Rooms</a>
+<a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:500;color:#9AA1B0">Proof Trail</a>
+<a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:500;color:#9AA1B0">Staff</a>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid #1E222C"><div style="width:30px;height:30px;border-radius:50%;background:#1A1E27;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">AD</div><div style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600">Admin</span><span style="font-size:12px;color:#9AA1B0">admin@cleaningplan.test</span></div></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 36px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;font-weight:600;letter-spacing:-0.02em;font-family:'Inter',sans-serif;">Dashboard</h1><p style="margin:0;font-size:14px;color:#9AA1B0">Monday, 21 December · Africa/Cairo</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" style="height:38px;padding:0 14px;border-radius:8px;border:1px solid #232834;background:#13161D;color:#E7E9EE;font:500 14px 'Inter',sans-serif">Export proof</button><button type="button" style="height:38px;padding:0 16px;border-radius:8px;border:0;background:#E9F26A;color:#0C0E13;font:600 14px 'Inter',sans-serif">New room</button></div>
+</header>
+<section aria-label="Today" style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="background:#13161D;border:1px solid #232834;border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;flex:1 1 220px;min-width:0"><div style="font-size:13px;color:#9AA1B0;font-weight:500">Cleanings today</div><div style="font-size:34px;font-weight:600;color:#FFFFFF;letter-spacing:-0.02em;font-family:'JetBrains Mono',monospace;">18</div><div style="font-size:13px;color:#9AA1B0">of 24 scheduled</div></div>
+<div style="background:#13161D;border:1px solid #232834;border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;flex:1 1 220px;min-width:0"><div style="font-size:13px;color:#9AA1B0;font-weight:500">Overdue / missed rooms</div><div style="font-size:34px;font-weight:600;color:#FF8A7A;letter-spacing:-0.02em;font-family:'JetBrains Mono',monospace;">3</div><div style="font-size:13px;color:#9AA1B0">2 overdue · 1 missed</div></div>
+<div style="background:#13161D;border:1px solid #232834;border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;flex:1 1 220px;min-width:0"><div style="font-size:13px;color:#9AA1B0;font-weight:500">Staff on duty</div><div style="font-size:34px;font-weight:600;color:#FFFFFF;letter-spacing:-0.02em;font-family:'JetBrains Mono',monospace;">4</div><div style="font-size:13px;color:#9AA1B0">with a schedule today</div></div>
+</section>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section style="flex:999 1 520px;min-width:0;background:#13161D;border:1px solid #232834;border-radius:10px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 16px 12px"><h2 style="margin:0;font-size:16px;font-weight:600;font-family:'Inter',sans-serif;">Today's schedule</h2><a href="#" style="font-size:13px;color:#9AA1B0">View all</a></div>
+<div style="overflow-x:auto"><table class="t" style="min-width:560px">
+<thead><tr><th scope="col" style="width:20%">Room</th><th scope="col" style="width:14%">Floor</th><th scope="col" style="width:20%">Window</th><th scope="col" style="width:22%">Assigned to</th><th scope="col" style="width:24%">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-size:14px;font-weight:600;text-align:start;padding:13px 16px;border-bottom:1px solid #232834">Room 101</th><td style="color:#9AA1B0">Floor 1</td><td style="font-family:'JetBrains Mono',monospace;">08:00–09:00</td><td>Layla Hassan</td><td><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#FF8A7A;background:#2A1715">Overdue 1h 42m</span></td></tr>
+<tr><th scope="row" style="font-size:14px;font-weight:600;text-align:start;padding:13px 16px;border-bottom:1px solid #232834">Room 204</th><td style="color:#9AA1B0">Floor 2</td><td style="font-family:'JetBrains Mono',monospace;">09:00–10:00</td><td>Omar Adel</td><td><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#FF8A7A;background:#2A1715">Overdue 38m</span></td></tr>
+<tr><th scope="row" style="font-size:14px;font-weight:600;text-align:start;padding:13px 16px;border-bottom:1px solid #232834">Room 105</th><td style="color:#9AA1B0">Floor 1</td><td style="font-family:'JetBrains Mono',monospace;">10:00–11:00</td><td>Mona Samir</td><td><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#F2C46A;background:#2A2213">Due in 20m</span></td></tr>
+<tr><th scope="row" style="font-size:14px;font-weight:600;text-align:start;padding:13px 16px;border-bottom:1px solid #232834">Room 202</th><td style="color:#9AA1B0">Floor 2</td><td style="font-family:'JetBrains Mono',monospace;">07:00–08:00</td><td>Omar Adel</td><td><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#7DDB9C;background:#13261B">Done 07:41</span></td></tr>
+</tbody></table></div>
+</section>
+<section style="flex:1 1 300px;min-width:0;background:#13161D;border:1px solid #232834;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:16px;font-weight:600;font-family:'Inter',sans-serif;">Live scans</h2><span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#7DDB9C"><span style="width:7px;height:7px;border-radius:50%;background:#7DDB9C"></span>Live</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #232834"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Room 103</span><span style="font-size:13px;color:#9AA1B0">Layla Hassan</span></div><span style="font-size:13px;color:#9AA1B0;font-family:'JetBrains Mono',monospace;">10:12</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #232834"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Room 201</span><span style="font-size:13px;color:#9AA1B0">Mona Samir</span></div><span style="font-size:13px;color:#9AA1B0;font-family:'JetBrains Mono',monospace;">10:04</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #232834"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Room 102</span><span style="font-size:13px;color:#9AA1B0">Omar Adel</span></div><span style="font-size:13px;color:#9AA1B0;font-family:'JetBrains Mono',monospace;">09:47</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #232834"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Room 206</span><span style="font-size:13px;color:#9AA1B0">Mona Samir</span></div><span style="font-size:13px;color:#9AA1B0;font-family:'JetBrains Mono',monospace;">09:31</span></div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

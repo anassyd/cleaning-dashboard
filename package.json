@@ -1,0 +1,14 @@
+{
+  "name": "cleaning-plan-manager",
+  "private": true,
+  "description": "Cleaning Plan Manager: Expo mobile app, Fastify API, React dashboard and Supabase database (npm workspaces).",
+  "workspaces": [
+    "shared",
+    "backend",
+    "mobile",
+    "dashboard"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@cpm/backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fastify API and Supabase database layer (migrations, RLS, SQL functions, pgTAP tests, seed).",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc -p ../shared/tsconfig.json && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "vitest run test/integration",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:status": "supabase status",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript --schema public > src/lib/database.types.ts",
+    "test:db-integration": "node --test test/db-integration/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pdfkit": "^0.17.7",
+    "eslint": "^10.17.0",
+    "supabase": "^3.7.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "fastify": "^5.12.10",
+    "fastify-plugin": "^6.0.1",
+    "fastify-type-provider-zod": "^7.0.0",
+    "jose": "^6.3.1",
+    "pdfkit": "^0.21.0",
+    "zod": "^4.6.7",
+    "@cpm/shared": "0.0.0"
+  },
+  "type": "module",
+  "main": "dist/server.js"
+}

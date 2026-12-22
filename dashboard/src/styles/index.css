@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode (D-47): `html.dark`, set before paint by index.html and by the theme toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens: "frosted teal" look. A mint-to-lavender wash behind a floating glass shell, frosted
+ * cards, teal accents. Token NAMES are kept from D-42 so every page inherits the look:
+ * canvas = page background colour, surface = frosted card, panel = solid surface (modals, menus),
+ * surface-muted = tinted fill, line = divider, ink = text, accent = teal text, accent-soft = teal tint.
+ * Chart colours (validated with the dataviz palette checker, light and dark):
+ * done = teal, late = lavender, missed = coral.
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+
+  --color-canvas: #d3e6e4;
+  --color-surface: rgb(255 255 255 / 0.45);
+  --color-panel: #f3f8f8;
+  --color-surface-muted: rgb(26 138 135 / 0.07);
+  --color-line: rgb(28 43 41 / 0.09);
+  --color-glass-edge: rgb(255 255 255 / 0.65);
+  --color-ink: #1c2b29;
+  --color-ink-muted: #5d6f6d;
+  --color-ring: #1a8a87;
+
+  --color-sidebar: transparent;
+  --color-scrim: #0b1716;
+  --color-on-primary: #ffffff;
+  --color-primary: #167f7c;
+  --color-primary-hover: #126e6b;
+  --color-accent: #1f7a78;
+  --color-accent-soft: rgb(26 138 135 / 0.1);
+
+  --color-tile-lavender: #8b7cf6;
+  --color-tile-pink: #f06ba8;
+  --color-tile-peach: #f4a259;
+  --color-tile-teal: #1a8a87;
+
+  --color-chart-done: #009690;
+  --color-chart-late: #7b68ee;
+  --color-chart-missed: #e8564f;
+  --color-chart-track: rgb(28 43 41 / 0.08);
+  --color-chart-grid: rgb(28 43 41 / 0.08);
+
+  --color-success: #13896f;
+  --color-success-ink: #0d6e59;
+  --color-success-soft: rgb(19 137 111 / 0.1);
+  --color-danger: #e0534c;
+  --color-danger-ink: #b9342e;
+  --color-danger-soft: rgb(240 112 106 / 0.14);
+  --color-warning: #d98a1f;
+  --color-warning-ink: #9a5b06;
+  --color-warning-soft: rgb(244 162 89 / 0.16);
+  --color-missed-soft: rgb(244 162 89 / 0.12);
+
+  --shadow-card: 0 8px 30px -12px rgb(31 82 80 / 0.18);
+  --shadow-overlay: 0 24px 60px -20px rgb(15 50 48 / 0.35);
+  --shadow-pill: 0 8px 20px -8px rgb(26 138 135 / 0.6);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: #0e1b1c;
+  --color-surface: rgb(255 255 255 / 0.06);
+  --color-panel: #142426;
+  --color-surface-muted: rgb(255 255 255 / 0.06);
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-glass-edge: rgb(255 255 255 / 0.1);
+  --color-ink: #e6f0ef;
+  --color-ink-muted: #93a9a7;
+  --color-ring: #2bb3ae;
+
+  --color-sidebar: transparent;
+  --color-on-primary: #ffffff;
+  --color-primary: #167f7c;
+  --color-primary-hover: #1a8a87;
+  --color-accent: #4fc4bf;
+  --color-accent-soft: rgb(43 179 174 / 0.14);
+
+  --color-chart-done: #21aca6;
+  --color-chart-late: #9184f2;
+  --color-chart-missed: #ea6a63;
+  --color-chart-track: rgb(255 255 255 / 0.08);
+  --color-chart-grid: rgb(255 255 255 / 0.08);
+
+  --color-success: #2cc196;
+  --color-success-ink: #5ed8b3;
+  --color-success-soft: rgb(44 193 150 / 0.14);
+  --color-danger: #ea6a63;
+  --color-danger-ink: #f59a94;
+  --color-danger-soft: rgb(234 106 99 / 0.16);
+  --color-warning: #f4a259;
+  --color-warning-ink: #f8c08b;
+  --color-warning-soft: rgb(244 162 89 / 0.16);
+  --color-missed-soft: rgb(244 162 89 / 0.12);
+
+  --shadow-card: 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  --shadow-overlay: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+  --shadow-pill: 0 8px 20px -8px rgb(26 138 135 / 0.7);
+}
+
+/* Paper panels stay light in both themes (the print sheet must print as designed, D-27). */
+.dark .force-light {
+  color-scheme: light;
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-panel: #ffffff;
+  --color-surface-muted: #f1f5f5;
+  --color-line: #e2e8e8;
+  --color-ink: #1c2b29;
+  --color-ink-muted: #5d6f6d;
+  --color-on-primary: #ffffff;
+  --color-primary: #167f7c;
+  --color-primary-hover: #126e6b;
+  --color-accent: #1f7a78;
+  --color-accent-soft: rgb(26 138 135 / 0.1);
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+/* The page wash: mint-teal, fading to lavender at the top-end corner. */
+.app-backdrop {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(60rem 40rem at 100% 0%, rgb(203 203 234 / 0.95), transparent 70%),
+    radial-gradient(50rem 40rem at 0% 100%, rgb(225 238 236 / 0.9), transparent 70%);
+  background-attachment: fixed;
+}
+.dark .app-backdrop {
+  background-image:
+    radial-gradient(60rem 40rem at 100% 0%, rgb(40 30 78 / 0.85), transparent 70%),
+    radial-gradient(50rem 40rem at 0% 100%, rgb(14 40 42 / 0.9), transparent 70%);
+}
+[dir='rtl'] .app-backdrop {
+  background-image:
+    radial-gradient(60rem 40rem at 0% 0%, rgb(203 203 234 / 0.95), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 100%, rgb(225 238 236 / 0.9), transparent 70%);
+}
+.dark[dir='rtl'] .app-backdrop,
+[dir='rtl'] .dark .app-backdrop {
+  background-image:
+    radial-gradient(60rem 40rem at 0% 0%, rgb(40 30 78 / 0.85), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 100%, rgb(14 40 42 / 0.9), transparent 70%);
+}
+
+/* Frosted glass: the shell and every card. */
+.glass {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-glass-edge);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+.glass-shell {
+  background-color: rgb(255 255 255 / 0.4);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: 0 30px 80px -30px rgb(31 82 80 / 0.35);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.dark .glass-shell {
+  background-color: rgb(255 255 255 / 0.03);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.7);
+}
+
+/* Live feed: new scans fade in once (reduced motion respected). */
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    background-color: var(--color-accent-soft);
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-feed-in {
+  animation: feed-in 500ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-feed-in {
+    animation: none;
+  }
+}
+
+@layer base {
+  html {
+    @apply text-ink antialiased;
+  }
+  body {
+    @apply min-h-screen font-sans text-sm;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+/* Print sheet: only the QR cards are printed (D-27). */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
